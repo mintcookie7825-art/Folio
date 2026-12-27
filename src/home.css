@@ -1,0 +1,141 @@
+header button.brand:disabled {
+  opacity: 1;
+}
+header button.brand:not(:disabled):hover {
+  background: transparent;
+  color: var(--link);
+}
+.home {
+  overflow-y: auto;
+  flex: 1;
+  background: var(--workspace-bg);
+  padding: clamp(40px, 10vh, 104px) 32px 56px;
+}
+.home section {
+  width: min(780px, 100%);
+  margin: 0 auto;
+}
+.home-pick,
+.home-paper {
+  text-align: left;
+}
+.home-pick {
+  width: 100%;
+  border: 1px dashed light-dark(#b8c9e3, #535762);
+  border-radius: 16px;
+  padding: 26px 28px;
+  gap: 18px;
+  background: light-dark(#f7faff, #201f20);
+}
+.home-pick:not(:disabled):hover {
+  border-color: var(--link);
+  background: light-dark(#f1f6ff, #24262b);
+}
+.home-open-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: light-dark(#e5efff, #27354a);
+  color: var(--link);
+}
+.home-pick strong,
+.home-pick small,
+.home-paper strong,
+.home-paper small {
+  display: block;
+}
+.home-pick strong {
+  font-size: 18px;
+  font-weight: 650;
+}
+.home-pick small {
+  margin-top: 6px;
+  font-size: 14px;
+}
+.home-pick kbd {
+  margin-left: auto;
+  background: var(--surface);
+  font-size: 12px;
+  padding: 0 8px;
+  height: 25px;
+}
+.home-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 38px 0 6px;
+}
+.home-heading h1 {
+  font-size: 18px;
+  font-weight: 650;
+}
+.home-heading .icon {
+  color: var(--muted);
+}
+.home-row {
+  display: flex;
+  align-items: center;
+  padding-right: 6px;
+  border-radius: 10px;
+}
+.home-row:hover,
+.home-row:focus-within {
+  background: var(--over);
+}
+.home-paper {
+  min-width: 0;
+  flex: 1;
+  gap: 14px;
+  padding: 15px 14px;
+}
+.home-remove {
+  color: var(--muted);
+}
+.home-remove:not(:disabled):hover,
+.home-remove:focus-visible {
+  color: var(--text);
+  background: var(--workspace-bg);
+}
+.home-paper > svg:first-child {
+  color: var(--pdf-icon);
+}
+.home-paper span {
+  min-width: 0;
+  flex: 1;
+}
+.home-paper strong,
+.home-paper small {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.home-paper strong {
+  font-size: 15px;
+  font-weight: 580;
+}
+.home-paper small {
+  margin-top: 5px;
+}
+.home-paper time {
+  font-weight: 450;
+  font-size: 13px;
+  color: var(--muted);
+}
+.home-star {
+  color: var(--favorite);
+}
+.home-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: var(--muted);
+  padding: 44px 0;
+  border-top: 1px solid var(--rule);
+}
+.home-empty button {
+  color: var(--link);
+  padding: 8px 12px;
+}

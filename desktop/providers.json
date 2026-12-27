@@ -1,0 +1,5 @@
+{
+  "openai": { "base": "https://api.openai.com/v1" },
+  "gemini": { "base": "https://generativelanguage.googleapis.com/v1beta" },
+  "compatible": { "base": "" }
+}

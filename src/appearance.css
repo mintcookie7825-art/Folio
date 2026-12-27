@@ -1,0 +1,275 @@
+:root {
+  color-scheme: light;
+  --panel: #f8f9fc;
+  --surface: #fff;
+  --secondary: #505667;
+  --line-strong: #c7cbd7;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --panel: #191b24;
+  --surface: #1c1e28;
+  --secondary: #c3c7d6;
+  --line-strong: #626579;
+  --border: #333644;
+  --ink: #f1f1f7;
+  --subtle: #a4a9bd;
+  --accent: #aaa2ff;
+  --tint: #342f59;
+  --hover: #2b2e3d;
+  background: var(--surface);
+  color: var(--ink);
+}
+/* The PDF reader, chat and separate library window share the same palette. */
+main {
+  --workspace-bg: light-dark(#fff, #191818);
+  --sidebar-bg: light-dark(#fafafa, #141313);
+  --chosen-bg: light-dark(#eaeaea, #2d2b2b);
+  --input-bg: light-dark(#f5f5f5, #363434);
+  --bubble: light-dark(#f1f1f1, #2a2828);
+  --link: light-dark(#1968cb, #59b1ff);
+  --action-bg: #2867c7;
+  --action-hover: #2378df;
+  --pdf-icon: light-dark(#ec605e, #ff948d);
+  --favorite: light-dark(#bd7b07, #ffca63);
+  --text: light-dark(#222, #f3f1f1);
+  --muted: light-dark(#696969, #afaead);
+  --rule: light-dark(#e4e4e4, #393737);
+  --over: light-dark(#ededed, #302e2e);
+  --surface: light-dark(#fff, #211f1f);
+  --panel: light-dark(#fafafa, #201f1f);
+  --hover: var(--over);
+  --secondary: light-dark(#505050, #d2d0d0);
+  --subtle: var(--muted);
+  --border: var(--rule);
+  --ink: var(--text);
+  color: var(--text);
+  background: var(--workspace-bg);
+}
+main:not(.chat-open) {
+  --accent: var(--link);
+  --tint: var(--chosen-bg);
+}
+main:not(.chat-open) header .primary,
+.shelf .organizer .primary:not(.remove) {
+  background: var(--action-bg);
+  box-shadow: none;
+}
+main:not(.chat-open) header .primary:not(:disabled):hover,
+.shelf .organizer .primary:not(.remove):hover {
+  background: var(--action-hover);
+}
+.shelf-button {
+  width: auto;
+  padding: 0 9px;
+  font-size: 13.5px;
+  font-weight: 570;
+}
+header > .top-actions {
+  gap: 8px;
+}
+.theme svg {
+  width: 19px;
+  height: 19px;
+}
+@media (max-width: 1310px) {
+  .shelf-button span {
+    display: none;
+  }
+  .shelf-button {
+    width: 33px;
+    padding: 0;
+  }
+}
+@media (max-width: 1100px) {
+  header .open {
+    padding: 0;
+    width: 35px;
+    font-size: 0;
+    gap: 0;
+  }
+  header > .top-actions {
+    gap: 3px;
+  }
+}
+@media (max-width: 900px) {
+  header .switcher {
+    left: 45%;
+  }
+  header .file {
+    max-width: calc(45vw - 246px);
+  }
+  header .top-actions {
+    gap: 1px;
+  }
+}
+.paper-mode {
+  display: none;
+  font-size: 12px;
+  color: var(--secondary);
+  height: 29px;
+  padding: 0 9px;
+  border: 1px solid var(--border);
+}
+[data-theme='dark'] .paper-mode {
+  display: flex;
+}
+.paper-mode[aria-pressed='true'] {
+  background: var(--tint);
+  color: var(--accent);
+}
+.model-issue {
+  display: block;
+  margin-top: 8px;
+  color: light-dark(#ad3945, #ffa2aa);
+}
+[data-theme='dark'] {
+  :is(
+    header,
+    .screen,
+    .saved-quote,
+    .popover,
+    .search-box,
+    .settings,
+    .password,
+    .secondary,
+    select,
+    input,
+    .composer
+  ) {
+    background-color: var(--surface);
+  }
+  .brand,
+  .file,
+  .connection,
+  .icon,
+  .pager,
+  .pager input,
+  .search-box input,
+  .quote-chip,
+  .suggestions button {
+    color: var(--secondary);
+  }
+  .brand {
+    color: var(--ink);
+  }
+  input::placeholder,
+  .composer textarea::placeholder,
+  .quote-chip .icon {
+    color: var(--subtle);
+  }
+  .rail-tabs button.chosen,
+  .selected .thumbnail,
+  .icon.active,
+  .icon.active:hover,
+  .active,
+  .mode svg:first-child,
+  .quoted b,
+  .quoted svg {
+    color: var(--accent);
+  }
+  .primary,
+  .send {
+    background: #6a5adc;
+    color: white;
+  }
+  .primary:not(:disabled):hover,
+  .send:hover {
+    background: #7d6cf1;
+  }
+  .send:disabled {
+    background: #474463;
+    color: #aca7cd;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: #514f4f;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: #706d6d;
+  }
+  .chat.empty {
+    background: radial-gradient(ellipse 460px 300px at 50% 37%, #302b4833, transparent);
+  }
+  .spark {
+    background: linear-gradient(145deg, #362e5f, #27233d);
+  }
+  .spark svg {
+    stroke: #b7abff;
+    fill: #9584ff;
+  }
+  .composer {
+    border-color: #414458;
+    background: #242633;
+  }
+  .composer:focus-within {
+    border-color: #847be0;
+  }
+  .composer textarea {
+    background: transparent;
+  }
+  .mode,
+  .quote-chip,
+  .user-message .quote-chip,
+  .answer pre,
+  .answer code {
+    background: #2d3041;
+    border-color: #42465c;
+    color: var(--secondary);
+  }
+  .quote-chip:hover,
+  .quote-chip .icon:hover {
+    background: #393654;
+    border-color: #7870c0;
+  }
+  .suggestions button svg {
+    color: #a89afe;
+  }
+  .suggestions button:nth-child(2) svg {
+    color: #67cfc2;
+  }
+  .suggestions button:nth-child(3) svg {
+    color: #efb760;
+  }
+  .user-message {
+    background: #353250;
+  }
+  .danger,
+  .error {
+    color: #ffadb2;
+  }
+  .error {
+    background: #432932;
+  }
+  .toast,
+  .selection {
+    background: var(--input-bg);
+    box-shadow: 0 5px 24px #0004;
+  }
+  .organizer .remove {
+    background: #bc4252;
+  }
+  .shelf-search input {
+    background: transparent;
+  }
+  .sheet,
+  .mini {
+    background: white;
+  }
+}
+.night-paper :is(.sheet, .mini) {
+  background: var(--workspace-bg);
+}
+.night-paper :is(.sheet, .mini) canvas {
+  filter: invert(1) hue-rotate(180deg) contrast(0.81) brightness(0.99);
+}
+.night-paper .sheet .react-pdf__Page,
+.night-paper .mini .react-pdf__Page {
+  background-color: var(--workspace-bg) !important;
+}
+.night-paper .highlight-box {
+  mix-blend-mode: screen;
+  background: #9387ff62;
+}
+.night-paper .sheet .textLayer ::selection {
+  background: #9586f288;
+}
