@@ -261,7 +261,11 @@ async function launch(dir, useExample = true) {
   }
   const app = await electron.launch({
     executablePath: packaged,
-    args: packaged ? ['--user-data-dir=' + dir] : ['.'],
+    args: [
+      '--disable-backgrounding-occluded-windows',
+      '--disable-renderer-backgrounding',
+      packaged ? '--user-data-dir=' + dir : '.',
+    ],
     env: { ...process.env, FOLIO_TEST_DIR: dir },
     timeout: 8000,
   })
@@ -320,13 +324,17 @@ async function launch(dir, useExample = true) {
 async function dragLines(page, needle, action = 'AI 채팅에 인용') {
   await page.evaluate(() => document.fonts.ready)
   const line = page.locator('.textLayer span').filter({ hasText: needle }).first()
-  await line.hover({ trial: true })
-  const start = await line.boundingBox()
-  await page.mouse.move(start.x + 1, start.y + start.height / 2)
-  await page.mouse.down()
-  await page.mouse.move(start.x + 143, start.y + start.height * 1.8, { steps: 10 })
-  await page.mouse.up()
-  await page.locator('.selection').getByText(action, { exact: true }).click()
+  const button = page.locator('.selection').getByText(action, { exact: true })
+  await expect(async () => {
+    await line.hover({ trial: true })
+    const start = await line.boundingBox()
+    await page.mouse.move(start.x + 1, start.y + start.height / 2)
+    await page.mouse.down()
+    await page.mouse.move(start.x + 143, start.y + start.height * 1.8, { steps: 10 })
+    await page.mouse.up()
+    await expect(button).toBeVisible({ timeout: 1000 })
+  }).toPass({ timeout: 5000 })
+  await button.click()
 }
 async function dragHandle(page, handle, dx, dy = 0) {
   await handle.hover({ trial: true })
@@ -643,9 +651,11 @@ test('notes attach to text and clicked points, survive rotation, resize and relo
     await expect(pins).toHaveCount(2)
     await page.getByLabel('배율').selectOption('125')
     await expect(page.locator('.zoom-value')).toContainText('125%')
-    const [x2, y2] = await xy()
-    expect(x2).toBeCloseTo(y, 2)
-    expect(y2).toBeCloseTo(1 - x, 2)
+    await expect(async () => {
+      const [x2, y2] = await xy()
+      expect(x2).toBeCloseTo(y, 2)
+      expect(y2).toBeCloseTo(1 - x, 2)
+    }).toPass({ timeout: 5000 })
     await page.getByTitle('다음 페이지').click()
     if (!(await page.locator('.note-rail').isVisible()))
       await page.getByTitle('메모', { exact: true }).click()

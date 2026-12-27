@@ -51,6 +51,10 @@ export function useSidebarWidth(
         if (e.currentTarget.hasPointerCapture(e.pointerId))
           setPreferred(clamp(direction * e.clientX - grab.current))
       }}
+      onPointerUp={(e) => {
+        if (e.currentTarget.hasPointerCapture(e.pointerId))
+          setPreferred(clamp(direction * e.clientX - grab.current))
+      }}
       onDoubleClick={() => setPreferred(0)}
       onKeyDown={(e) => {
         const next: Record<string, number> = {
